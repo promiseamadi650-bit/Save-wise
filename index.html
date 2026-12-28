@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10251e">
+  <title>Save Wise</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="brand"><span class="logo">S</span><div><b>Save Wise</b><small>Small steps. Strong savings.</small></div></div>
+      <button id="logout" class="quiet hidden">Log out</button>
+    </header>
+
+    <section id="setup" class="panel hidden">
+      <h1>Connect your savings app</h1>
+      <p>Add your Supabase project details to get started.</p>
+      <label>Supabase project URL<input id="projectUrl" placeholder="https://your-project.supabase.co"></label>
+      <label>Supabase publishable (anon) key<input id="publishableKey" placeholder="sb_publishable_..." autocomplete="off"></label>
+      <button id="saveConfig" class="primary">Connect Save Wise</button>
+      <p class="hint">Use only your publishable key here. Never enter a service-role or secret key.</p>
+    </section>
+
+    <section id="auth" class="panel hidden">
+      <div class="eyebrow">WELCOME TO SAVE WISE</div>
+      <h1>Make every week count.</h1>
+      <p>Sign in with your phone number. We'll send you a one-time verification code.</p>
+      <div id="phoneStep">
+        <label>Phone number<input id="phone" type="tel" placeholder="+2348012345678" autocomplete="tel"></label>
+        <button id="sendOtp" class="primary">Send verification code</button>
+      </div>
+      <div id="otpStep" class="hidden">
+        <label>Verification code<input id="otp" inputmode="numeric" autocomplete="one-time-code" placeholder="Enter OTP"></label>
+        <button id="verifyOtp" class="primary">Verify and continue</button>
+        <button id="backPhone" class="quiet">Change phone number</button>
+      </div>
+      <p id="authMessage" class="message" aria-live="polite"></p>
+    </section>
+
+    <section id="dashboard" class="hidden">
+      <div class="welcome"><div><div class="eyebrow">YOUR SAVINGS SPACE</div><h1 id="hello">Welcome</h1><p>Keep your weekly savings on track.</p></div><span class="avatar">✦</span></div>
+      <div class="balance">
+        <span>TRACKED BALANCE</span><div id="balance">₦0.00</div><small>Based on the records you add</small>
+      </div>
+      <div class="stats">
+        <div class="stat"><small>Total deposits</small><b id="deposits">₦0.00</b></div>
+        <div class="stat"><small>Total withdrawals</small><b id="withdrawals">₦0.00</b></div>
+      </div>
+      <section class="panel">
+        <h2>Add a record</h2>
+        <p class="hint">This tracker records savings activity. It does not receive, store, or transfer real money.</p>
+        <div class="formgrid">
+          <label>Record type<select id="kind"><option value="deposit">Deposit</option><option value="withdrawal">Withdrawal</option></select></label>
+          <label>Amount (₦)<input id="amount" type="number" min="1" step="0.01" placeholder="e.g. 2000"></label>
+        </div>
+        <label>Note (optional)<input id="note" maxlength="120" placeholder="e.g. Week 1 savings"></label>
+        <button id="addRecord" class="primary">Save record</button>
+        <p id="recordMessage" class="message" aria-live="polite"></p>
+      </section>
+      <section class="panel">
+        <div class="sectionhead"><h2>Recent activity</h2><button id="refresh" class="quiet">Refresh</button></div>
+        <div id="history" class="history"><p class="hint">Your records will appear here.</p></div>
+      </section>
+      <p id="userInfo" class="hint"></p>
+    </section>
+    <footer>Save Wise · Your progress, your pace.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
